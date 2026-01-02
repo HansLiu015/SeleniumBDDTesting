@@ -1,6 +1,6 @@
 Feature: Test Basketball England registration page
 
-  Scenario Outline:
+  Scenario Outline: Create a user with correct information
     Given I am using "<browser>"
     And I open the "<url>"
     When I enter "<birthday>", "<name>", "<surname>", "<email>", "<password>" and "<confirmpass>"

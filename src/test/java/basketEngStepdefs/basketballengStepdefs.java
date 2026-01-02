@@ -25,10 +25,10 @@ public class basketballengStepdefs {
 
     private WebDriver driver;
 
-    @After
-    private void tearDown() {
-        driver.quit();
-    }
+//    @After
+//    private void tearDown() {
+//        driver.quit();
+//    }
 
     private boolean waitUntilNewPage(WebDriver driver, String url) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -71,13 +71,13 @@ public class basketballengStepdefs {
         //driver.findElement(By.cssSelector(role)).click();
         driver.findElement(By.cssSelector("label[for='sign_up_25']")).click();
         driver.findElement(By.cssSelector("label[for='sign_up_26']")).click();
-        driver.findElement(By.cssSelector("label[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
+        driver.findElement(By.cssSelector("label[for*='ethicsandconduct']")).click();
     }
 
     @And("I check the necessary checkboxes except for terms and conditions")
     public void iCheckTheNecessaryCheckboxesExceptForTermsAndConditions() {
         driver.findElement(By.cssSelector("label[for='sign_up_26']")).click();
-        driver.findElement(By.cssSelector("label[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
+        driver.findElement(By.cssSelector("label[for*='ethicsandconduct']")).click();
     }
 
     @And("I press confirm and join")
