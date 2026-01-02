@@ -1,5 +1,7 @@
-package stepDefinitions;
+package basketEngStepdefs;
 
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -22,6 +24,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class basketballengStepdefs {
 
     private WebDriver driver;
+
+    @After
+    private void tearDown() {
+        driver.quit();
+    }
 
     private boolean waitUntilNewPage(WebDriver driver, String url) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -67,6 +74,12 @@ public class basketballengStepdefs {
         driver.findElement(By.cssSelector("label[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
     }
 
+    @And("I check the necessary checkboxes except for terms and conditions")
+    public void iCheckTheNecessaryCheckboxesExceptForTermsAndConditions() {
+        driver.findElement(By.cssSelector("label[for='sign_up_26']")).click();
+        driver.findElement(By.cssSelector("label[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
+    }
+
     @And("I press confirm and join")
     public void iPressConfirmAndJoinAndGet() {
         driver.findElement(By.cssSelector(".btn")).click();
@@ -85,7 +98,7 @@ public class basketballengStepdefs {
 
     @Then("I get an error with the text {string} displayed")
     public void iGetAnErrorWithTheTextDisplayed(String expected) {
-        String actual = driver.findElement(By.cssSelector("span[for='member_lastname']")).getText();
+        String actual = driver.findElement(By.cssSelector("span[generated='true']")).getText();
         assertEquals(expected, actual);
     }
 }

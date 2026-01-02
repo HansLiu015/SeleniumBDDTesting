@@ -33,6 +33,7 @@ Feature: Test Basketball England registration page
   Scenario: Create user without checking terms and conditions
     Given I am using "edge"
     And I open the "D:\EC\Testautomatisering och programmering\BasketTest\Register.html"
-    When I enter "01/01/2000", "Hasse", "", "hassetestmail@gmail.com", "asdasd123" and "asdasd123"
+    When I enter "01/01/2000", "Hasse", "Test", "hassetestmail@gmail.com", "asdasd123" and "asdasd123"
+    And I check the necessary checkboxes except for terms and conditions
     And I press confirm and join
     Then I get an error with the text "You must confirm that you have read and accepted our Terms and Conditions" displayed
